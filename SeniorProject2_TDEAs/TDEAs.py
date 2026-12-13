@@ -11,6 +11,9 @@ FIREBASE_CREDENTIALS_PATH = os.environ.get(
     os.path.join(BASE_DIR, "firebase-credentials.json"),
 )
 MODEL_PATH = os.path.join(BASE_DIR, "TrashDetection.pt")
+# The model was trained on 1024 px images; running it at the same size keeps
+# small litter detectable.
+IMGSZ = 1024
 SCREENSHOT_FOLDER = os.path.join(BASE_DIR, "screenshots")
 STORAGE_BUCKET = os.environ.get("FIREBASE_STORAGE_BUCKET")
 DATABASE_URL = os.environ.get("FIREBASE_DATABASE_URL")
@@ -52,7 +55,7 @@ if not frames_ref.get():
 while cap.isOpened():
     ret, frame = cap.read()
 
-    results = model(frame)
+    results = model(frame, imgsz=IMGSZ)
 
     if isinstance(results, list):
         for result in results:

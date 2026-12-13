@@ -1,6 +1,6 @@
 # Trash Detection Event Action System (TDEAs)
 
-A senior project that detects trash in real time using a custom YOLOv8 model, uploads detection screenshots to Firebase Storage, and displays results in a web dashboard.
+A senior project that detects trash in real time using a custom YOLO11 model, uploads detection screenshots to Firebase Storage, and displays results in a web dashboard.
 
 ## Project Structure
 
@@ -12,7 +12,7 @@ Senior Project/
 │   └── firebase-config.example.js
 └── SeniorProject2_TDEAs/     # Backend detection script (Python)
     ├── TDEAs.py
-    ├── TrashDetection.pt     # Custom trained model
+    ├── TrashDetection.pt     # Custom trained model (YOLO11s, 1024 px)
     ├── yolov8n.pt            # Base YOLOv8 model
     ├── screenshots/            # Local detection screenshots
     └── firebase-credentials.json.example
@@ -20,7 +20,7 @@ Senior Project/
 
 ## Tech Stack
 
-- **Python** — OpenCV, Ultralytics YOLOv8, Matplotlib
+- **Python** — OpenCV, Ultralytics YOLO11, Matplotlib
 - **Firebase** — Realtime Database & Cloud Storage
 - **Frontend** — HTML, CSS, Bootstrap, Firebase JS SDK
 
